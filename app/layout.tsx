@@ -1,12 +1,14 @@
 import { Geist, Geist_Mono, Inter, Noto_Sans } from "next/font/google"
-
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
+import { ModalProvider } from "@/components/context/Modalcontext";
+import { ThemeHotkey } from "@/components/theme-hotkey";
+import Modalmanager from "@/components/context/Modalmanager";
+import { ThemeProvider } from "@wrksz/themes/next"
 
-const notoSansHeading = Noto_Sans({subsets:['latin'],variable:'--font-heading'});
+const notoSansHeading = Noto_Sans({ subsets: ['latin'], variable: '--font-heading' });
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -25,8 +27,20 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", inter.variable, notoSansHeading.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <ThemeHotkey />
+          <ModalProvider>
+            {children}
+            <Modalmanager />
+          </ModalProvider>
+        </ThemeProvider>
       </body>
+
     </html>
   )
 }
